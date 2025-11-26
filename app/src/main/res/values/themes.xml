@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Bungbang" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.Bungbang" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 기본 색 매핑 -->
+        <item name="colorPrimary">@color/bung_primary</item>
+        <item name="colorPrimaryVariant">@color/bung_primary_dark</item>
+        <item name="colorOnPrimary">@color/bung_on_primary</item>
+
+        <item name="colorSecondary">@color/bung_secondary</item>
+        <item name="colorOnSecondary">@color/bung_on_secondary</item>
+
+        <item name="colorSurface">@color/bung_surface</item>
+        <item name="colorOnSurface">@color/bung_text_primary</item>
+
+        <!-- 배경 -->
+        <item name="android:windowBackground">@color/bung_background</item>
+
+        <!-- status bar 색 -->
+        <item name="android:statusBarColor">@color/bung_primary_dark</item>
+
+        <!-- 필요시 Navigation bar 등도 나중에 추가 가능 -->
+    </style>
+
+</resources>

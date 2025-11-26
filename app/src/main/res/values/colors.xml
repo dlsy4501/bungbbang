@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- 기존 색들 있으면 놔두고, 아래만 추가 -->
+
+    <!-- Brand palette -->
+    <color name="bung_primary">#FF7A3C</color>
+    <color name="bung_primary_dark">#E65F26</color>
+    <color name="bung_on_primary">#FFFFFF</color>
+
+    <color name="bung_secondary">#FFD166</color>
+    <color name="bung_on_secondary">#4A342A</color>
+
+    <!-- Background / Surface -->
+    <color name="bung_background">#FFF8F0</color>
+    <color name="bung_surface">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="bung_text_primary">#36251A</color>
+    <color name="bung_text_secondary">#6E5340</color>
+
+    <!-- UI elements -->
+    <color name="bung_chip_selected">#FFE3C4</color>
+    <color name="bung_chip_unselected">#FFF8F0</color>
+    <color name="bung_divider">#FFE0C2</color>
+</resources>
