@@ -9,7 +9,6 @@
     android:elevation="16dp"
     app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
-    <!-- 핸들 -->
     <View
         android:id="@+id/handle"
         android:layout_width="40dp"
@@ -18,7 +17,6 @@
         android:layout_gravity="center_horizontal"
         android:background="@drawable/bottomsheet_handle" />
 
-    <!-- 상단 타이틀 + 닫기 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -34,46 +32,37 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-        <!-- 가게 이름과 거리를 한 줄에 표시하기 위한 LinearLayout -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
             <TextView
                 android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="가게 이름"
-                android:textColor="#222222"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:textColor="#222222" />
 
-            <!-- 거리 정보를 표시할 TextView 추가 -->
+            <TextView
+                android:id="@+id/tvType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_type_chip"
+                android:text="붕어빵"
+                android:textSize="12sp"
+                android:textColor="#BF4B00" />
+
             <TextView
                 android:id="@+id/tvDistance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="---m"
-                android:textColor="#444444"
-                android:textSize="14sp" />
+                android:text="Distance: 1.2km"
+                android:textSize="14sp"
+                android:textColor="@android:color/darker_gray"
+                android:layout_marginTop="4dp"/>
+
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvType"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_type_chip"
-            android:text="붕어빵"
-            android:textColor="#BF4B00"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-
-    <ImageButton
+        <ImageButton
             android:id="@+id/btnClose"
             android:layout_width="32dp"
             android:layout_height="32dp"
@@ -82,14 +71,12 @@
             android:contentDescription="닫기" />
     </LinearLayout>
 
-    <!-- 구분선 -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="8dp"
         android:background="#EEEEEE" />
 
-    <!-- 상세 정보들 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -124,6 +111,143 @@
             android:text="설명"
             android:textSize="14sp"
             android:textColor="#666666" />
+
+        <TextView
+            android:id="@+id/tvStateSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="상태 정보 없음"
+            android:textSize="13sp"
+            android:textColor="#666666"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_horizontal"
+            android:paddingTop="4dp">
+
+            <Button
+                android:id="@+id/btnMarkOpen"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="영업 중" />
+
+            <Button
+                android:id="@+id/btnMarkClosed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="휴업" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_horizontal"
+            android:paddingTop="4dp">
+
+            <Button
+                android:id="@+id/btnStockOk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="재고 넉넉" />
+
+            <Button
+                android:id="@+id/btnStockSoldOut"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="품절" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/btnCrowdLow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="한산" />
+
+            <Button
+                android:id="@+id/btnCrowdMid"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="보통" />
+
+            <Button
+                android:id="@+id/btnCrowdHigh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="혼잡" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp">
+
+            <Button
+                android:id="@+id/btnLike"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="👍 좋아요" />
+
+            <TextView
+                android:id="@+id/tvLikeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="4dp"
+                android:text="0"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnVisited"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="✅ 방문함" />
+
+            <TextView
+                android:id="@+id/tvVisitedCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="4dp"
+                android:text="0"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnReport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="🚩 제보" />
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

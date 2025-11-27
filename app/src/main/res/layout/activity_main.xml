@@ -2,17 +2,16 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bung_background">
 
-    <!-- 기존 화면은 그대로 ConstraintLayout 안에 둔다 -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/root_constraint"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- 상단 필터 바 -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/filter_bar"
             android:layout_width="0dp"
@@ -63,11 +62,9 @@
                 android:text="국화빵"
                 android:checkable="true"
                 android:checked="true" />
-
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- 지도 -->
-        <!-- 지도 + 플로팅 버튼을 같이 담는 컨테이너 -->
+
         <FrameLayout
             android:id="@+id/map_container"
             android:layout_width="0dp"
@@ -77,14 +74,26 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <!-- 실제 지도 프래그먼트 -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_my_page"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_person"
+                android:contentDescription="마이페이지"
+                app:backgroundTint="#FFFFFF"
+                app:tint="#000000"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="24dp" />
+
+
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/map_fragment"
                 android:name="com.naver.maps.map.MapFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
-            <!-- 오른쪽 아래에 붙는 + 버튼 -->
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_add_vendor"
                 android:layout_width="wrap_content"
@@ -94,15 +103,51 @@
                 android:src="@android:drawable/ic_input_add"
                 android:contentDescription="노점 추가" />
 
+            <!-- 스위치를 감싸는 CardView 추가 -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:gravity="center_vertical">
+
+                    <!-- 여기에 아이콘을 추가할 수도 있습니다 -->
+                    <!-- <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calories_icon"
+                        android:layout_marginEnd="8dp" /> -->
+
+                    <Switch
+                        android:id="@+id/switch1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="칼로리"
+                        android:textColor="#000000"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
         </FrameLayout>
 
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <!-- 🔽 여기 새로 추가 🔽 -->
 
-
-    <!-- 🔼 여기 새로 추가 🔼 -->
-    <!-- ★ 바텀시트는 반드시 CoordinatorLayout의 직접 자식이어야 한다 -->
     <include
         android:id="@+id/bottomSheetDetail"
         layout="@layout/bottom_sheet_detail"

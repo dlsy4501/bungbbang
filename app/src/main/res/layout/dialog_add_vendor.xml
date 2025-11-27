@@ -48,33 +48,43 @@
         android:id="@+id/rg_vendor_type"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layout_marginBottom="16dp">
 
-        <RadioButton
-            android:id="@+id/rb_type_bun"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="붕어빵"
-            android:checked="true"
-            android:layout_marginEnd="16dp"/>
-        <RadioButton
-            android:id="@+id/rb_type_drink"
-            android:layout_width="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rb_type_bungbang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="붕어빵"
+                android:checked="true"
+                android:layout_marginEnd="16dp"/>
+            <RadioButton
+                android:id="@+id/rb_type_taco"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="타코야키"
+                android:layout_marginEnd="16dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="타코야키"
-            android:layout_marginEnd="16dp"/>
-        <RadioButton
-            android:id="@+id/rb_type_dessert"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="호떡"
-            android:layout_marginEnd="16dp"/>
-        <RadioButton
-            android:id="@+id/rb_type_etc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="국화빵"/>
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rb_type_hodduck"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="호떡"
+                android:layout_marginEnd="16dp"/>
+            <RadioButton
+                android:id="@+id/rb_type_flowerbang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="국화빵"/>
+        </LinearLayout>
     </RadioGroup>
 
     <!-- 위치 정보 텍스트 -->
